@@ -1,0 +1,5 @@
+Welcome to your phone
+
+This is the news app. Every .txt or .md file in the news folder next to the game becomes an article here.
+
+The first line of a file is its title, and everything after it is the text. Separate paragraphs with a blank line.
