@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://qum8gpigvhyo" path="res://Scripts/Phone ui.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://br8gsf35aaod6" path="res://PHONE.glb" id="11_efxa6"]
 [ext_resource type="Script" uid="uid://eikufj2rt8wv" path="res://Scripts/Phone.gd" id="13_ycdy4"]
+[ext_resource type="Script" path="res://Scripts/cctv_system.gd" id="14_cctv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hrfpl"]
 
@@ -250,9 +251,10 @@ shape = SubResource("ConcavePolygonShape3D_272bh")
 script = ExtResource("5_kek77")
 screen_mesh = NodePath("../../Room2/Monitor2")
 
-[node name="display_vertical" type="Node" parent="Node3D" unique_id=1918475211 node_paths=PackedStringArray("screen_mesh")]
-script = ExtResource("5_kek77")
+[node name="display_vertical" type="Node" parent="Node3D" unique_id=1918475211 node_paths=PackedStringArray("screen_mesh", "target_window")]
+script = ExtResource("14_cctv")
 screen_mesh = NodePath("../../Room2/upper_monitor")
+target_window = NodePath("../../Room2/Window")
 
 [node name="display_side" type="Node" parent="Node3D" unique_id=100320932 node_paths=PackedStringArray("screen_mesh")]
 script = ExtResource("5_kek77")

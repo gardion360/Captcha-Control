@@ -7,7 +7,7 @@ signal closed
 @onready var approve_button: Button = %ApproveButton
 @onready var deny_button: Button = %DenyButton
 @onready var log_off_button: Button = %LogOffButton
-@onready var info_label: Label = %InfoLabel
+@onready var info_label: Label = get_node_or_null("%InfoLabel")
 
 func _ready() -> void:
 	approve_button.pressed.connect(func(): approved.emit())
@@ -16,4 +16,5 @@ func _ready() -> void:
 
 # call this from your game logic to show the current traveler
 func show_traveler(traveler_name: String, country: String) -> void:
-	info_label.text = "Name: %s\nCountry: %s" % [traveler_name, country]
+	if info_label:
+		info_label.text = "Name: %s\nCountry: %s" % [traveler_name, country]
