@@ -18,8 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 Util="*uid://bo4qpdnhblulf"
-Music="*uid://dscvddusdyvvx"
-Remote="*uid://crdwbtro8w7g0"
 Converter="*uid://dyedycy3no43t"
 
 [display]
