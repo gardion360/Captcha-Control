@@ -6,9 +6,11 @@
 [ext_resource type="Script" uid="uid://bba60hlfjehxw" path="res://Scripts/computer.gd" id="5_7mycd"]
 [ext_resource type="Script" uid="uid://c6ey0i5vv47g" path="res://Scripts/Monitor_display.gd" id="5_kek77"]
 [ext_resource type="FontFile" uid="uid://giusbak6rqr7" path="res://CyberpunkWaifus.ttf" id="6_272bh"]
-[ext_resource type="Script" uid="uid://d33d3poo1myvc" path="res://Scripts/computer_menu.gd" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://c28tnelguq8n6" path="res://pausemenu.gd" id="6_w48qg"]
+[ext_resource type="Script" uid="uid://d33d3poo1myvc" path="res://computer_menu.gd" id="7_5vw27"]
 [ext_resource type="Theme" uid="uid://js8kvsrsfrd6" path="res://button_theme.tres" id="8_5vw27"]
 [ext_resource type="Theme" uid="uid://byayb23c2p3r1" path="res://title_label_theme.tres" id="8_kek77"]
+[ext_resource type="Script" uid="uid://jpjjftnfs2lt" path="res://menustyle.gd" id="8_vivmo"]
 [ext_resource type="Theme" uid="uid://dqgkjmh1otyxw" path="res://body_theme.tres" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://qum8gpigvhyo" path="res://Scripts/Phone ui.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://br8gsf35aaod6" path="res://PHONE.glb" id="11_efxa6"]
@@ -22,15 +24,24 @@ sky_material = SubResource("ProceduralSkyMaterial_hrfpl")
 [sub_resource type="Environment" id="Environment_3owqy"]
 background_mode = 2
 sky = SubResource("Sky_drsw1")
-ambient_light_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
-
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_4c57u"]
-
-[sub_resource type="Compositor" id="Compositor_efxa6"]
+reflected_light_source = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c57u"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.25490198)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vivmo"]
+
+[sub_resource type="Sky" id="Sky_vivmo"]
+sky_material = SubResource("ProceduralSkyMaterial_vivmo")
+
+[sub_resource type="Environment" id="Environment_vivmo"]
+background_mode = 2
+sky = SubResource("Sky_vivmo")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_2cqfq"]
+
+[sub_resource type="Compositor" id="Compositor_yaehf"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_272bh"]
 data = PackedVector3Array(-0.4059, -0.5074, 3.6541998, -1.7033, 0.7381, 2.3234, -1.7126, -0.484, 2.3021998, -0.4059, -0.5074, 3.6541998, -0.39659998, 0.7147, 3.6754, -1.7033, 0.7381, 2.3234)
@@ -160,16 +171,15 @@ Label/fonts/font = SubResource("FontVariation_uqml1")
 Label/styles/focus = SubResource("StyleBoxFlat_4c57u")
 Label/styles/normal = SubResource("StyleBoxEmpty_w48qg")
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8upip"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3owqy"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3owqy"]
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ycdy4"]
+data = PackedVector3Array(-1, -21.878399, 0.9959, 1, -21.878399, -1.0041, 1, -21.878399, 0.9959, -1, -21.878399, 0.9959, -1, -21.878399, -1.0041, 1, -21.878399, -1.0041)
 
 [node name="Node3D" type="Node3D" unique_id=1533783927]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1689879012]
 environment = SubResource("Environment_3owqy")
-camera_attributes = SubResource("CameraAttributesPractical_4c57u")
-compositor = SubResource("Compositor_efxa6")
 
 [node name="Room2" parent="." unique_id=1532741255 instance=ExtResource("2_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035429, 0, 0)
@@ -216,6 +226,9 @@ surface_material_override/0 = SubResource("StandardMaterial3D_4c57u")
 
 [node name="Camera3D" type="Camera3D" parent="player" unique_id=392918305]
 transform = Transform3D(0.0008025924, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0008025924, 0.82283306, 0.83140683, -0.17657804)
+environment = SubResource("Environment_vivmo")
+attributes = SubResource("CameraAttributesPractical_2cqfq")
+compositor = SubResource("Compositor_yaehf")
 script = ExtResource("4_5vw27")
 
 [node name="Computer" type="Node3D" parent="." unique_id=2022661674]
@@ -245,6 +258,9 @@ screen_mesh = NodePath("../../Room2/upper_monitor")
 script = ExtResource("5_kek77")
 screen_mesh = NodePath("../../Room2/vertical_monitor")
 
+[node name="pause_menu" type="CanvasLayer" parent="Node3D" unique_id=552989390]
+script = ExtResource("6_w48qg")
+
 [node name="ui" type="CanvasLayer" parent="." unique_id=1042722338]
 
 [node name="Computer menu" type="Control" parent="ui" unique_id=1911831924]
@@ -258,6 +274,9 @@ mouse_filter = 1
 mouse_behavior_recursive = 2
 theme = SubResource("Theme_lquwl")
 script = ExtResource("7_5vw27")
+
+[node name="Menus" type="Node" parent="ui/Computer menu" unique_id=1000282808]
+script = ExtResource("8_vivmo")
 
 [node name="Background" type="ColorRect" parent="ui/Computer menu" unique_id=585690281]
 layout_mode = 1
@@ -358,7 +377,7 @@ offset_bottom = 40.0
 script = ExtResource("11_dg77c")
 
 [node name="PHONE" parent="." unique_id=528930050 instance=ExtResource("11_efxa6")]
-transform = Transform3D(0.034202017, 0, 0.09396926, 0, 0.1, 0, -0.09396926, 0, 0.034202017, -0.79405713, -0.8358705, -0.5655706)
+transform = Transform3D(0.034202017, 0, 0.09396926, 0, 0.1, 0, -0.09396926, 0, 0.034202017, -0.79405713, -0.99342823, -0.5655706)
 
 [node name="Cube" parent="PHONE" index="0" unique_id=1375622278]
 transform = Transform3D(1.3639809, 0, 5.9604645e-08, 0, 0.14965901, 0, 0, 0, 2.860571, 12.077503, 5.1525817, -1.9231873)
@@ -366,16 +385,15 @@ transform = Transform3D(1.3639809, 0, 5.9604645e-08, 0, 0.14965901, 0, 0, 0, 2.8
 [node name="Plane" parent="PHONE" index="1" unique_id=776830334]
 transform = Transform3D(1.2650973, 0, -5.9604645e-08, 0, 0.0019015438, 0, -2.9802322e-08, 0, 2.7772427, 12.077503, 5.345539, -1.9231873)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PHONE" unique_id=1732660541 node_paths=PackedStringArray("phone_ui", "player_camera")]
-transform = Transform3D(0.136, 0, 0, 0, 0, 0, 0, 0, 0.299, 2.804419, 5.345539, 1.4519396)
-physics_material_override = SubResource("PhysicsMaterial_8upip")
+[node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -1.4901161e-08, 0, 1, 0, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_3owqy")
 script = ExtResource("13_ycdy4")
-phone_ui = NodePath("../../ui/PhoneUI")
-player_camera = NodePath("../../player/Camera3D")
+phone_ui = NodePath("../../../ui/PhoneUI")
+player_camera = NodePath("../../../player/Camera3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PHONE/StaticBody3D" unique_id=802283830]
-transform = Transform3D(0.2, 0, 2.9802323e-09, 0, 0.2, 0, -2.9802323e-09, 0, 0.2, 0, 0, 2.3841858e-07)
-shape = SubResource("BoxShape3D_3owqy")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PHONE/Plane/StaticBody3D" unique_id=620046227]
+shape = SubResource("ConcavePolygonShape3D_ycdy4")
 
 [editable path="Room2"]
 [editable path="PHONE"]
