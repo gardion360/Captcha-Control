@@ -15,8 +15,15 @@
 [ext_resource type="Script" uid="uid://qum8gpigvhyo" path="res://Scripts/Phone ui.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://br8gsf35aaod6" path="res://PHONE.glb" id="11_efxa6"]
 [ext_resource type="Script" uid="uid://eikufj2rt8wv" path="res://Scripts/Phone.gd" id="13_ycdy4"]
+[ext_resource type="Script" path="res://Scripts/cctv_system.gd" id="14_cctv"]
+[ext_resource type="Script" path="res://Scripts/light_switch.gd" id="15_light_switch"]
+[ext_resource type="Texture2D" path="res://posters/tung_sahur.jpg" id="16_tung_sahur"]
+[ext_resource type="Texture2D" path="res://posters/zerotwo_crosshair.jpg" id="17_zerotwo_crosshair"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hrfpl"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_crosshair"]
+blend_mode = 1
 
 [sub_resource type="Sky" id="Sky_drsw1"]
 sky_material = SubResource("ProceduralSkyMaterial_hrfpl")
@@ -176,6 +183,15 @@ Label/styles/normal = SubResource("StyleBoxEmpty_w48qg")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ycdy4"]
 data = PackedVector3Array(-1, -21.878399, 0.9959, 1, -21.878399, -1.0041, 1, -21.878399, 0.9959, -1, -21.878399, 0.9959, -1, -21.878399, -1.0041, 1, -21.878399, -1.0041)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_light_switch"]
+size = Vector3(0.18, 0.28, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_light_switch"]
+size = Vector3(0.18, 0.28, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_switch_toggle"]
+size = Vector3(0.06, 0.1, 0.05)
+
 [node name="Node3D" type="Node3D" unique_id=1533783927]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1689879012]
@@ -250,9 +266,10 @@ shape = SubResource("ConcavePolygonShape3D_272bh")
 script = ExtResource("5_kek77")
 screen_mesh = NodePath("../../Room2/Monitor2")
 
-[node name="display_vertical" type="Node" parent="Node3D" unique_id=1918475211 node_paths=PackedStringArray("screen_mesh")]
-script = ExtResource("5_kek77")
+[node name="display_vertical" type="Node" parent="Node3D" unique_id=1918475211 node_paths=PackedStringArray("screen_mesh", "target_window")]
+script = ExtResource("14_cctv")
 screen_mesh = NodePath("../../Room2/upper_monitor")
+target_window = NodePath("../../Room2/Window")
 
 [node name="display_side" type="Node" parent="Node3D" unique_id=100320932 node_paths=PackedStringArray("screen_mesh")]
 script = ExtResource("5_kek77")
@@ -354,20 +371,24 @@ text = "Quit"
 autowrap_mode = 3
 autowrap_trim_flags = 192
 
-[node name="Crosshair" type="ColorRect" parent="ui" unique_id=1106987040]
-custom_minimum_size = Vector2(6, 6)
+[node name="Crosshair" type="TextureRect" parent="ui" unique_id=1106987040]
+material = SubResource("CanvasItemMaterial_crosshair")
+custom_minimum_size = Vector2(36, 36)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("17_zerotwo_crosshair")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PhoneUI" type="Control" parent="ui" unique_id=25234498]
 layout_mode = 3
@@ -385,15 +406,44 @@ transform = Transform3D(1.3639809, 0, 5.9604645e-08, 0, 0.14965901, 0, 0, 0, 2.8
 [node name="Plane" parent="PHONE" index="1" unique_id=776830334]
 transform = Transform3D(1.2650973, 0, -5.9604645e-08, 0, 0.0019015438, 0, -2.9802322e-08, 0, 2.7772427, 12.077503, 5.345539, -1.9231873)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera")]
+[node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera", "screen_mesh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.4901161e-08, 0, 1, 0, 0, 0)
 physics_material_override = SubResource("PhysicsMaterial_3owqy")
 script = ExtResource("13_ycdy4")
 phone_ui = NodePath("../../../ui/PhoneUI")
 player_camera = NodePath("../../../player/Camera3D")
+screen_mesh = NodePath("..")
+idle_screen_texture = ExtResource("16_tung_sahur")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PHONE/Plane/StaticBody3D" unique_id=620046227]
 shape = SubResource("ConcavePolygonShape3D_ycdy4")
 
 [editable path="Room2"]
 [editable path="PHONE"]
+
+[node name="RoomLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+light_energy = 2.0
+omni_range = 15.0
+shadow_enabled = true
+
+[node name="LightSwitch" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.4, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="LightSwitch" node_paths=PackedStringArray("lights", "switch_mesh")]
+script = ExtResource("15_light_switch")
+lights = [NodePath("../../RoomLight")]
+switch_mesh = NodePath("../Toggle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSwitch/StaticBody3D"]
+shape = SubResource("BoxShape3D_light_switch")
+
+[node name="Plate" type="MeshInstance3D" parent="LightSwitch"]
+mesh = SubResource("BoxMesh_light_switch")
+
+[node name="Toggle" type="MeshInstance3D" parent="LightSwitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
+mesh = SubResource("BoxMesh_switch_toggle")
+
+[node name="CCTVCameraMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.5, 6)

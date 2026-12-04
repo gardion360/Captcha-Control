@@ -22,7 +22,6 @@ var _list: ItemList
 var _dragging := false
 
 func _ready() -> void:
-	Music.track_changed.connect(_on_track_changed)
 	add_theme_constant_override("separation", 10)
 	_build()
 	Music.track_changed.connect(_on_track_changed)
