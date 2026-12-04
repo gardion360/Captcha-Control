@@ -17,8 +17,13 @@
 [ext_resource type="Script" uid="uid://eikufj2rt8wv" path="res://Scripts/Phone.gd" id="13_ycdy4"]
 [ext_resource type="Script" path="res://Scripts/cctv_system.gd" id="14_cctv"]
 [ext_resource type="Script" path="res://Scripts/light_switch.gd" id="15_light_switch"]
+[ext_resource type="Texture2D" path="res://posters/tung_sahur.jpg" id="16_tung_sahur"]
+[ext_resource type="Texture2D" path="res://posters/zerotwo_crosshair.jpg" id="17_zerotwo_crosshair"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hrfpl"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_crosshair"]
+blend_mode = 1
 
 [sub_resource type="Sky" id="Sky_drsw1"]
 sky_material = SubResource("ProceduralSkyMaterial_hrfpl")
@@ -366,20 +371,24 @@ text = "Quit"
 autowrap_mode = 3
 autowrap_trim_flags = 192
 
-[node name="Crosshair" type="ColorRect" parent="ui" unique_id=1106987040]
-custom_minimum_size = Vector2(6, 6)
+[node name="Crosshair" type="TextureRect" parent="ui" unique_id=1106987040]
+material = SubResource("CanvasItemMaterial_crosshair")
+custom_minimum_size = Vector2(36, 36)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("17_zerotwo_crosshair")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PhoneUI" type="Control" parent="ui" unique_id=25234498]
 layout_mode = 3
@@ -397,12 +406,14 @@ transform = Transform3D(1.3639809, 0, 5.9604645e-08, 0, 0.14965901, 0, 0, 0, 2.8
 [node name="Plane" parent="PHONE" index="1" unique_id=776830334]
 transform = Transform3D(1.2650973, 0, -5.9604645e-08, 0, 0.0019015438, 0, -2.9802322e-08, 0, 2.7772427, 12.077503, 5.345539, -1.9231873)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera")]
+[node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera", "screen_mesh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.4901161e-08, 0, 1, 0, 0, 0)
 physics_material_override = SubResource("PhysicsMaterial_3owqy")
 script = ExtResource("13_ycdy4")
 phone_ui = NodePath("../../../ui/PhoneUI")
 player_camera = NodePath("../../../player/Camera3D")
+screen_mesh = NodePath("..")
+idle_screen_texture = ExtResource("16_tung_sahur")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PHONE/Plane/StaticBody3D" unique_id=620046227]
 shape = SubResource("ConcavePolygonShape3D_ycdy4")
