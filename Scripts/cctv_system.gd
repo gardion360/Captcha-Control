@@ -16,6 +16,7 @@ extends Node
 var viewport: SubViewport
 var camera: Camera3D
 var _rec_dot: ColorRect
+var _time_label: Label
 var _blink_timer := 0.0
 
 func _ready() -> void:
@@ -55,14 +56,21 @@ func _ready() -> void:
 	var label := Label.new()
 	label.text = camera_label
 	label.position = Vector2(12, 10)
-	label.add_theme_color_override("font_color", Color(0.85, 1.0, 0.85, 0.9))
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_color", Color(0.85, 1.0, 0.85, 0.95))
 	hud.add_child(label)
 
 	_rec_dot = ColorRect.new()
 	_rec_dot.color = Color(1.0, 0.2, 0.2, 0.95)
-	_rec_dot.size = Vector2(10, 10)
-	_rec_dot.position = Vector2(resolution.x - 24, 14)
+	_rec_dot.size = Vector2(12, 12)
+	_rec_dot.position = Vector2(resolution.x - 28, 16)
 	hud.add_child(_rec_dot)
+
+	_time_label = Label.new()
+	_time_label.position = Vector2(12, resolution.y - 36)
+	_time_label.add_theme_font_size_override("font_size", 22)
+	_time_label.add_theme_color_override("font_color", Color(0.85, 1.0, 0.85, 0.95))
+	hud.add_child(_time_label)
 
 	var mat := StandardMaterial3D.new()
 	mat.albedo_texture = viewport.get_texture()
@@ -78,3 +86,5 @@ func _process(delta: float) -> void:
 		if _blink_timer >= 0.7:
 			_blink_timer = 0.0
 			_rec_dot.visible = not _rec_dot.visible
+	if _time_label:
+		_time_label.text = Time.get_time_string_from_system()

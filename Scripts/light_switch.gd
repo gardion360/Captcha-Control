@@ -20,6 +20,8 @@ func _on_interacted(action: String) -> void:
 func toggle() -> void:
 	is_on = not is_on
 	_apply_state()
+	if has_node("/root/AudioDB"):
+		get_node("/root/AudioDB").play_sfx("light_switch")
 
 func _apply_state() -> void:
 	for light in lights:

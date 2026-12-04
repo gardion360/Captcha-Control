@@ -433,3 +433,6 @@ mesh = SubResource("BoxMesh_light_switch")
 [node name="Toggle" type="MeshInstance3D" parent="LightSwitch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
 mesh = SubResource("BoxMesh_switch_toggle")
+
+[node name="CCTVCameraMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.5, 6)
