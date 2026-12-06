@@ -22,6 +22,7 @@ Music="*uid://dscvddusdyvvx"
 Remote="*uid://crdwbtro8w7g0"
 Converter="*uid://dyedycy3no43t"
 AudioDB="*res://Scripts/audio_database.gd"
+SaveManager="*res://Scripts/save_manager.gd"
 
 [display]
 

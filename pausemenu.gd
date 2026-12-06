@@ -12,9 +12,13 @@ const DARK_RED := Color("3b0202")
 var _heading: Label
 var _main_page: VBoxContainer
 var _settings_page: VBoxContainer
+var _save_page: VBoxContainer
 var _resume_button: Button
 var _menu_button: Button
 var _back_button: Button
+var _name_input: LineEdit
+var _user_select: OptionButton
+var _save_status: Label
 var _old_mouse_mode := Input.MOUSE_MODE_VISIBLE
 
 
@@ -54,11 +58,87 @@ func _resume() -> void:
 func _show_page(settings: bool) -> void:
 	_main_page.visible = not settings
 	_settings_page.visible = settings
+	_save_page.visible = false
 	_heading.text = "Settings" if settings else "Game Paused"
 	if settings:
 		_back_button.grab_focus()
 	else:
 		_resume_button.grab_focus()
+
+func _show_save_page() -> void:
+	_main_page.visible = false
+	_settings_page.visible = false
+	_save_page.visible = true
+	_heading.text = "Save Profile"
+	_refresh_user_list()
+	_name_input.text = SaveManager.get_username()
+	_save_status.text = ""
+	_name_input.grab_focus()
+
+
+func _refresh_user_list() -> void:
+	_user_select.clear()
+	var saves := SaveManager.list_saves()
+	var current := SaveManager.get_username()
+	if not saves.has(current):
+		saves.insert(0, current)
+	for i in range(saves.size()):
+		_user_select.add_item(saves[i], i)
+		if saves[i] == current:
+			_user_select.select(i)
+
+
+func _on_user_selected(idx: int) -> void:
+	var chosen := _user_select.get_item_text(idx)
+	SaveManager.set_username(chosen)
+	_name_input.text = SaveManager.get_username()
+	_save_status.text = "Switched to: " + SaveManager.get_username()
+
+
+func _on_set_username(new_name: String) -> void:
+	SaveManager.set_username(new_name)
+	_refresh_user_list()
+	_name_input.text = SaveManager.get_username()
+	_save_status.text = "Active user: " + SaveManager.get_username()
+
+
+func _on_save_pressed() -> void:
+	var root := get_tree().current_scene
+	var state := {"scene": root.scene_file_path}
+	var cam := root.get_node_or_null("player/Camera3D")
+	if cam:
+		state["camera_yaw"] = cam.get("yaw")
+		state["camera_pitch"] = cam.get("pitch")
+	var light := root.get_node_or_null("RoomLight")
+	if light:
+		state["room_light_on"] = light.visible
+	var err := SaveManager.save_game(state)
+	_refresh_user_list()
+	_save_status.text = "Saved for " + SaveManager.get_username() + "!" if err == OK else "Save failed (" + str(err) + ")"
+
+
+func _on_load_pressed() -> void:
+	var data := SaveManager.load_game()
+	if data.is_empty():
+		_save_status.text = "No save found for " + SaveManager.get_username()
+		return
+	var root := get_tree().current_scene
+	var cam := root.get_node_or_null("player/Camera3D")
+	if cam and data.has("camera_yaw") and data.has("camera_pitch"):
+		cam.set("yaw", float(data["camera_yaw"]))
+		cam.set("pitch", float(data["camera_pitch"]))
+		cam.rotation = cam.get("base_rotation") + Vector3(float(data["camera_pitch"]), float(data["camera_yaw"]), 0)
+	var light := root.get_node_or_null("RoomLight")
+	if light and data.has("room_light_on"):
+		light.visible = bool(data["room_light_on"])
+	_save_status.text = "Loaded " + SaveManager.get_username() + "!"
+
+
+func _on_delete_pressed() -> void:
+	var user := SaveManager.get_username()
+	var err := SaveManager.delete_save(user)
+	_refresh_user_list()
+	_save_status.text = "Deleted " + user if err == OK else "No save to delete for " + user
 
 
 func _go_to_main_menu() -> void:
@@ -107,12 +187,31 @@ func _build() -> void:
 
 	_main_page = _page(column)
 	_resume_button = _button(_main_page, "Resume Game", _resume)
+	_button(_main_page, "Save Profile", _show_save_page)
 	_button(_main_page, "Settings", _show_page.bind(true))
 	_menu_button = _button(_main_page, "Main Menu", _go_to_main_menu)
 	_button(_main_page, "Quit", get_tree().quit.bind(0))
 
 	_settings_page = _page(column)
 	_back_button = _button(_settings_page, "Back", _show_page.bind(false))
+
+	_save_page = _page(column)
+	_user_select = OptionButton.new()
+	_user_select.custom_minimum_size = Vector2(300, 44)
+	_user_select.item_selected.connect(_on_user_selected)
+	_save_page.add_child(_user_select)
+	_name_input = LineEdit.new()
+	_name_input.placeholder_text = "Enter username..."
+	_name_input.custom_minimum_size = Vector2(300, 44)
+	_name_input.text_submitted.connect(_on_set_username)
+	_save_page.add_child(_name_input)
+	_button(_save_page, "Set User", func(): _on_set_username(_name_input.text))
+	_button(_save_page, "Save", _on_save_pressed)
+	_button(_save_page, "Load", _on_load_pressed)
+	_button(_save_page, "Delete Save", _on_delete_pressed)
+	_save_status = _label("", 16, 0)
+	_save_page.add_child(_save_status)
+	_button(_save_page, "Back", _show_page.bind(false))
 
 
 func _page(parent: Control) -> VBoxContainer:
