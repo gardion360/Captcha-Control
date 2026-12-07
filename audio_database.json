@@ -1,0 +1,57 @@
+{
+  "music": [
+    {
+      "id": "mesmerizer",
+      "title": "Mesmerizer",
+      "path": "res://music/Mesmerizer _ Hatsune Miku＆Kasane Teto 4.mp3",
+      "volume_db": 0.0,
+      "bus": "Master"
+    },
+    {
+      "id": "usedcvnt_just_leave_me_to_bleed",
+      "title": "just leave me to bleed",
+      "path": "res://music/[EUPHXRIA] usedcvnt - just leave me to bleed.mp3",
+      "volume_db": 0.0,
+      "bus": "Master"
+    },
+    {
+      "id": "macross_delta_september",
+      "title": "When the Rune Sparkles in September",
+      "path": "res://music/[Musaki] Macross Delta - When the Rune Sparkles in September ｜ Emdyion ⧸ Earth, Wind and Fire [AMV].mp3",
+      "volume_db": 0.0,
+      "bus": "Master"
+    }
+  ],
+  "sfx": [
+    {
+      "id": "light_switch",
+      "path": "res://sfx/light_switch.wav",
+      "volume_db": 0.0,
+      "bus": "Master"
+    },
+    {
+      "id": "computer_click",
+      "path": "res://sfx/computer_click.wav",
+      "volume_db": 0.0,
+      "bus": "Master"
+    },
+    {
+      "id": "approve",
+      "path": "res://sfx/approve.wav",
+      "volume_db": 0.0,
+      "bus": "Master"
+    },
+    {
+      "id": "deny",
+      "path": "res://sfx/deny.wav",
+      "volume_db": 0.0,
+      "bus": "Master"
+    },
+    {
+      "id": "phone_open",
+      "path": "res://sfx/phone_open.wav",
+      "volume_db": 0.0,
+      "bus": "Master"
+    }
+  ]
+}

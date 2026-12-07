@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2xigbds78d11"
+path="res://.godot/imported/Mesmerizer _ Hatsune Miku＆Kasane Teto 4.mp3-55443facc517c2e58e3619ce2d08ccb6.mp3str"
+
+[deps]
+
+source_file="res://music/Mesmerizer _ Hatsune Miku＆Kasane Teto 4.mp3"
+dest_files=["res://.godot/imported/Mesmerizer _ Hatsune Miku＆Kasane Teto 4.mp3-55443facc517c2e58e3619ce2d08ccb6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
