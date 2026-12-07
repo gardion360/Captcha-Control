@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "id": "room",
+      "name": "Room",
+      "path": "res://Room.glb",
+      "format": "glb",
+      "source": "blender"
+    },
+    {
+      "id": "room_models",
+      "name": "Room (models/)",
+      "path": "res://models/Room.glb",
+      "format": "glb",
+      "source": "blender"
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "path": "res://PHONE.glb",
+      "format": "glb",
+      "source": "blender"
+    }
+  ]
+}

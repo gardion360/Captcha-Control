@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cu1w0p1lsq87o"
+path="res://.godot/imported/[Musaki] Macross Delta - When the Rune Sparkles in September ｜ Emdyion ⧸ Earth, Wind and Fire [AMV].mp3-62bd5066ecb2fe627043fe84119a996f.mp3str"
+
+[deps]
+
+source_file="res://music/[Musaki] Macross Delta - When the Rune Sparkles in September ｜ Emdyion ⧸ Earth, Wind and Fire [AMV].mp3"
+dest_files=["res://.godot/imported/[Musaki] Macross Delta - When the Rune Sparkles in September ｜ Emdyion ⧸ Earth, Wind and Fire [AMV].mp3-62bd5066ecb2fe627043fe84119a996f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
