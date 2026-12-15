@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://mgp02mkor0at"]
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
 
 [ext_resource type="PackedScene" uid="uid://b65qmq1hydnfu" path="res://models/Room.glb" id="2_7mycd"]
 [ext_resource type="Script" uid="uid://dwuodcdi51m62" path="res://Scripts/poster.gd" id="3_272bh"]
@@ -8,7 +8,6 @@
 [ext_resource type="FontFile" uid="uid://giusbak6rqr7" path="res://CyberpunkWaifus.ttf" id="6_272bh"]
 [ext_resource type="Script" uid="uid://c28tnelguq8n6" path="res://pausemenu.gd" id="6_w48qg"]
 [ext_resource type="Script" uid="uid://d33d3poo1myvc" path="res://computer_menu.gd" id="7_5vw27"]
-[ext_resource type="Theme" uid="uid://js8kvsrsfrd6" path="res://button_theme.tres" id="8_5vw27"]
 [ext_resource type="Theme" uid="uid://byayb23c2p3r1" path="res://title_label_theme.tres" id="8_kek77"]
 [ext_resource type="Script" uid="uid://jpjjftnfs2lt" path="res://menustyle.gd" id="8_vivmo"]
 [ext_resource type="Theme" uid="uid://dqgkjmh1otyxw" path="res://body_theme.tres" id="9_4c57u"]
@@ -19,6 +18,8 @@
 [ext_resource type="Script" uid="uid://b401rwdj7tid7" path="res://Scripts/light_switch.gd" id="15_light_switch"]
 [ext_resource type="Texture2D" uid="uid://e21eu6c8elcr" path="res://posters/tung_sahur.jpg" id="16_tung_sahur"]
 [ext_resource type="Texture2D" uid="uid://jdp7bmu1go0a" path="res://posters/zerotwo_crosshair.jpg" id="17_zerotwo_crosshair"]
+[ext_resource type="PackedScene" uid="uid://ba2bqr1572rdc" path="res://road.glb" id="19_82xsv"]
+[ext_resource type="PackedScene" uid="uid://cwdvgdwgifr56" path="res://city.glb" id="20_getpj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hrfpl"]
 
@@ -32,7 +33,7 @@ reflected_light_source = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c57u"]
 transparency = 1
-albedo_color = Color(1, 1, 1, 0.12941177)
+albedo_color = Color(1, 1, 1, 0.25490198)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vivmo"]
 
@@ -192,7 +193,7 @@ size = Vector3(0.18, 0.28, 0.06)
 [sub_resource type="BoxMesh" id="BoxMesh_switch_toggle"]
 size = Vector3(0.06, 0.1, 0.05)
 
-[node name="main" type="Node3D" unique_id=1533783927]
+[node name="Node3D" type="Node3D" unique_id=1533783927]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1689879012]
 environment = SubResource("Environment_3owqy")
@@ -200,41 +201,41 @@ environment = SubResource("Environment_3owqy")
 [node name="Room2" parent="." unique_id=1532741255 instance=ExtResource("2_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035429, 0, 0)
 
-[node name="desk" parent="Room2" index="0" unique_id=1054536737]
+[node name="desk" parent="Room2" index="0" unique_id=788084082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1" parent="Room2" index="1" unique_id=8591739]
+[node name="display_1" parent="Room2" index="1" unique_id=383319186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1_001" parent="Room2" index="2" unique_id=1772025628]
+[node name="display_1_001" parent="Room2" index="2" unique_id=2048446490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1_002" parent="Room2" index="3" unique_id=1851266888]
+[node name="display_1_002" parent="Room2" index="3" unique_id=1045165508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057867624, -0.9868212)
 
-[node name="display_1_003" parent="Room2" index="4" unique_id=2080393171]
+[node name="display_1_003" parent="Room2" index="4" unique_id=1473326780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="Monitor1" parent="Room2" index="5" unique_id=461946757]
+[node name="Monitor1" parent="Room2" index="5" unique_id=1901555668]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="Monitor2" parent="Room2" index="6" unique_id=2130576263]
+[node name="Monitor2" parent="Room2" index="6" unique_id=828693330]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="poster_1" parent="Room2" index="7" unique_id=600657958]
+[node name="poster_1" parent="Room2" index="7" unique_id=1438604494]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0.45733237, 0.0091302395, -0.9358739)
 script = ExtResource("3_272bh")
 
-[node name="Room" parent="Room2" index="8" unique_id=900092843]
+[node name="Room" parent="Room2" index="8" unique_id=1417192254]
 transform = Transform3D(2.2711265, 0, 0, 0, 2.2711265, 0, 0, 0, 2.2711265, 0, 0, -0.9868212)
 
-[node name="upper_monitor" parent="Room2" index="9" unique_id=2011818630]
+[node name="upper_monitor" parent="Room2" index="9" unique_id=1189598976]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="vertical_monitor" parent="Room2" index="10" unique_id=169924064]
+[node name="vertical_monitor" parent="Room2" index="10" unique_id=199698173]
 transform = Transform3D(0.5669512, -0.29408082, 0.76946914, 0.8161075, 0.07356763, -0.5731982, 0.11195856, 0.952945, 0.28171086, -0.7136247, 0.75621796, -0.3903315)
 
-[node name="Window" parent="Room2" index="11" unique_id=653125452]
+[node name="Window" parent="Room2" index="11" unique_id=1974294885]
 transform = Transform3D(0.50465626, 0, 0, 0, 0.50465626, 0, 0, 0, 0.50465626, -0.07077193, 0.9199712, -0.9868212)
 surface_material_override/0 = SubResource("StandardMaterial3D_4c57u")
 
@@ -246,7 +247,6 @@ environment = SubResource("Environment_vivmo")
 attributes = SubResource("CameraAttributesPractical_2cqfq")
 compositor = SubResource("Compositor_yaehf")
 script = ExtResource("4_5vw27")
-max_yaw = 2.0
 
 [node name="Computer" type="Node3D" parent="." unique_id=2022661674]
 
@@ -349,7 +349,6 @@ custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
-theme = ExtResource("8_5vw27")
 text = "Approve"
 
 [node name="DenyButton" type="Button" parent="ui/Computer menu/Panel/VBoxContainer/HBoxContainer" unique_id=1311012402]
@@ -358,7 +357,6 @@ custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
-theme = ExtResource("8_5vw27")
 text = "Deny"
 
 [node name="LogOffButton" type="Button" parent="ui/Computer menu/Panel/VBoxContainer" unique_id=518217053]
@@ -367,7 +365,6 @@ custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
-theme = ExtResource("8_5vw27")
 text = "Quit"
 autowrap_mode = 3
 autowrap_trim_flags = 192
@@ -401,10 +398,10 @@ script = ExtResource("11_dg77c")
 [node name="PHONE" parent="." unique_id=528930050 instance=ExtResource("11_efxa6")]
 transform = Transform3D(0.034202017, 0, 0.09396926, 0, 0.1, 0, -0.09396926, 0, 0.034202017, -0.79405713, -0.99342823, -0.5655706)
 
-[node name="Cube" parent="PHONE" index="0" unique_id=1375622278]
+[node name="Cube" parent="PHONE" index="0" unique_id=65403968]
 transform = Transform3D(1.3639809, 0, 5.9604645e-08, 0, 0.14965901, 0, 0, 0, 2.860571, 12.077503, 5.1525817, -1.9231873)
 
-[node name="Plane" parent="PHONE" index="1" unique_id=776830334]
+[node name="Plane" parent="PHONE" index="1" unique_id=1489864741]
 transform = Transform3D(1.2650973, 0, -5.9604645e-08, 0, 0.0019015438, 0, -2.9802322e-08, 0, 2.7772427, 12.077503, 5.345539, -1.9231873)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera", "screen_mesh")]
@@ -419,32 +416,38 @@ idle_screen_texture = ExtResource("16_tung_sahur")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PHONE/Plane/StaticBody3D" unique_id=620046227]
 shape = SubResource("ConcavePolygonShape3D_ycdy4")
 
-[node name="RoomLight" type="OmniLight3D" parent="." unique_id=1978942618]
+[node name="RoomLight" type="OmniLight3D" parent="." unique_id=1576050652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
 light_energy = 2.0
 shadow_enabled = true
 omni_range = 15.0
 
-[node name="LightSwitch" type="Node3D" parent="." unique_id=155948309]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.1540165, 1.4, 2.8292542)
+[node name="LightSwitch" type="Node3D" parent="." unique_id=1330135451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.4, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="LightSwitch" unique_id=1082930628 node_paths=PackedStringArray("lights", "switch_mesh")]
+[node name="StaticBody3D" type="StaticBody3D" parent="LightSwitch" unique_id=1382027569 node_paths=PackedStringArray("lights", "switch_mesh")]
 script = ExtResource("15_light_switch")
 lights = [NodePath("../../RoomLight")]
 switch_mesh = NodePath("../Toggle")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSwitch/StaticBody3D" unique_id=116964628]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSwitch/StaticBody3D" unique_id=1132059664]
 shape = SubResource("BoxShape3D_light_switch")
 
-[node name="Plate" type="MeshInstance3D" parent="LightSwitch" unique_id=1113607874]
+[node name="Plate" type="MeshInstance3D" parent="LightSwitch" unique_id=96931670]
 mesh = SubResource("BoxMesh_light_switch")
 
-[node name="Toggle" type="MeshInstance3D" parent="LightSwitch" unique_id=1287842216]
+[node name="Toggle" type="MeshInstance3D" parent="LightSwitch" unique_id=714929172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
 mesh = SubResource("BoxMesh_switch_toggle")
 
-[node name="CCTVCameraMarker" type="Marker3D" parent="." unique_id=1568993688]
+[node name="CCTVCameraMarker" type="Marker3D" parent="." unique_id=1527491616]
 transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.5, 6)
+
+[node name="road" parent="." unique_id=2047199495 instance=ExtResource("19_82xsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.912406, -2.1535301, 61.980995)
+
+[node name="city" parent="." unique_id=714667940 instance=ExtResource("20_getpj")]
+transform = Transform3D(-2.3643439e-07, 0, 1, 0, 1, 0, -1, 0, -2.3643439e-07, -314.5198, -3, 39.06012)
 
 [editable path="Room2"]
 [editable path="PHONE"]

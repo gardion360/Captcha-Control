@@ -15,11 +15,11 @@ const ICON_DIR := "res://icons/phone/"
 
 # To add an app: add a line here, then handle its id in _open_app()
 var apps := [
-	{"id": "music", "label": "Music", "color": Color("150f20ff")},
-	{"id": "connect", "label": "Connect", "color": Color("3828f4ff")},
-	{"id": "messages", "label": "Messages", "color": Color("2ed43fff")},
-	{"id": "photos", "label": "Photos", "color": Color("636363ff")},
-	{"id": "settings", "label": "Settings", "color": Color("7795ffff")},
+	{"id": "music", "label": "Music", "color": Color("e5486b")},
+	{"id": "connect", "label": "Connect", "color": Color("55c27a")},
+	{"id": "messages", "label": "Messages", "color": Color("3ba7e0")},
+	{"id": "photos", "label": "Photos", "color": Color("e0a43b")},
+	{"id": "settings", "label": "Settings", "color": Color("8a8fa3")},
 ]
 
 var _clock: Label
@@ -36,6 +36,8 @@ func _ready() -> void:
 	if ui_theme:
 		theme = ui_theme
 	_build()
+	_route_music_audio.call_deferred()
+	get_tree().node_added.connect(_on_node_added)
 	hide()
 
 func open() -> void:
@@ -89,6 +91,39 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if visible:
 		_clock.text = Time.get_time_string_from_system().substr(0, 5)
+
+# ------------------------------------------------------------------- sound
+# Sends everything the Music app plays through the "Music" bus,
+# so the Music and Master sliders in the pause menu settings control it.
+
+func _ensure_music_bus() -> void:
+	if AudioServer.get_bus_index("Music") != -1:
+		return
+	AudioServer.add_bus()
+	var index := AudioServer.bus_count - 1
+	AudioServer.set_bus_name(index, "Music")
+	AudioServer.set_bus_send(index, "Master")
+
+func _route_music_audio() -> void:
+	_ensure_music_bus()
+	var roots: Array[Node] = [_music]
+	var autoload := get_node_or_null("/root/Music")   # the global Music node
+	if autoload:
+		roots.append(autoload)
+	for root in roots:
+		for player: AudioStreamPlayer in root.find_children("*", "AudioStreamPlayer", true, false):
+			player.bus = "Music"
+		if root is AudioStreamPlayer:
+			(root as AudioStreamPlayer).bus = "Music"
+
+# Also catches players created later, for example when the song changes
+func _on_node_added(node: Node) -> void:
+	if not node is AudioStreamPlayer:
+		return
+	var autoload := get_node_or_null("/root/Music")
+	if (_music and _music.is_ancestor_of(node)) or (autoload and (autoload == node or autoload.is_ancestor_of(node))):
+		_ensure_music_bus()
+		(node as AudioStreamPlayer).bus = "Music"
 
 # ---------------------------------------------------------------- building
 
