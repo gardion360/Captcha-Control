@@ -201,41 +201,41 @@ environment = SubResource("Environment_3owqy")
 [node name="Room2" parent="." unique_id=1532741255 instance=ExtResource("2_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035429, 0, 0)
 
-[node name="desk" parent="Room2" index="0" unique_id=788084082]
+[node name="desk" parent="Room2" index="0" unique_id=1054536737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1" parent="Room2" index="1" unique_id=383319186]
+[node name="display_1" parent="Room2" index="1" unique_id=8591739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1_001" parent="Room2" index="2" unique_id=2048446490]
+[node name="display_1_001" parent="Room2" index="2" unique_id=1772025628]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1_002" parent="Room2" index="3" unique_id=1045165508]
+[node name="display_1_002" parent="Room2" index="3" unique_id=1851266888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057867624, -0.9868212)
 
-[node name="display_1_003" parent="Room2" index="4" unique_id=1473326780]
+[node name="display_1_003" parent="Room2" index="4" unique_id=2080393171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="Monitor1" parent="Room2" index="5" unique_id=1901555668]
+[node name="Monitor1" parent="Room2" index="5" unique_id=461946757]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="Monitor2" parent="Room2" index="6" unique_id=828693330]
+[node name="Monitor2" parent="Room2" index="6" unique_id=2130576263]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="poster_1" parent="Room2" index="7" unique_id=1438604494]
+[node name="poster_1" parent="Room2" index="7" unique_id=600657958]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0.45733237, 0.0091302395, -0.9358739)
 script = ExtResource("3_272bh")
 
-[node name="Room" parent="Room2" index="8" unique_id=1417192254]
+[node name="Room" parent="Room2" index="8" unique_id=900092843]
 transform = Transform3D(2.2711265, 0, 0, 0, 2.2711265, 0, 0, 0, 2.2711265, 0, 0, -0.9868212)
 
-[node name="upper_monitor" parent="Room2" index="9" unique_id=1189598976]
+[node name="upper_monitor" parent="Room2" index="9" unique_id=2011818630]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="vertical_monitor" parent="Room2" index="10" unique_id=199698173]
+[node name="vertical_monitor" parent="Room2" index="10" unique_id=169924064]
 transform = Transform3D(0.5669512, -0.29408082, 0.76946914, 0.8161075, 0.07356763, -0.5731982, 0.11195856, 0.952945, 0.28171086, -0.7136247, 0.75621796, -0.3903315)
 
-[node name="Window" parent="Room2" index="11" unique_id=1974294885]
+[node name="Window" parent="Room2" index="11" unique_id=653125452]
 transform = Transform3D(0.50465626, 0, 0, 0, 0.50465626, 0, 0, 0, 0.50465626, -0.07077193, 0.9199712, -0.9868212)
 surface_material_override/0 = SubResource("StandardMaterial3D_4c57u")
 
@@ -398,10 +398,10 @@ script = ExtResource("11_dg77c")
 [node name="PHONE" parent="." unique_id=528930050 instance=ExtResource("11_efxa6")]
 transform = Transform3D(0.034202017, 0, 0.09396926, 0, 0.1, 0, -0.09396926, 0, 0.034202017, -0.79405713, -0.99342823, -0.5655706)
 
-[node name="Cube" parent="PHONE" index="0" unique_id=65403968]
+[node name="Cube" parent="PHONE" index="0" unique_id=1375622278]
 transform = Transform3D(1.3639809, 0, 5.9604645e-08, 0, 0.14965901, 0, 0, 0, 2.860571, 12.077503, 5.1525817, -1.9231873)
 
-[node name="Plane" parent="PHONE" index="1" unique_id=1489864741]
+[node name="Plane" parent="PHONE" index="1" unique_id=776830334]
 transform = Transform3D(1.2650973, 0, -5.9604645e-08, 0, 0.0019015438, 0, -2.9802322e-08, 0, 2.7772427, 12.077503, 5.345539, -1.9231873)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera", "screen_mesh")]
@@ -444,7 +444,7 @@ mesh = SubResource("BoxMesh_switch_toggle")
 transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.5, 6)
 
 [node name="road" parent="." unique_id=2047199495 instance=ExtResource("19_82xsv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.912406, -2.1535301, 61.980995)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.647819, -2.1535301, 61.980995)
 
 [node name="city" parent="." unique_id=714667940 instance=ExtResource("20_getpj")]
 transform = Transform3D(-2.3643439e-07, 0, 1, 0, 1, 0, -1, 0, -2.3643439e-07, -314.5198, -3, 39.06012)
