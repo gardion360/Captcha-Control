@@ -15,11 +15,11 @@ const ICON_DIR := "res://icons/phone/"
 
 # To add an app: add a line here, then handle its id in _open_app()
 var apps := [
-	{"id": "music", "label": "Music", "color": Color("e5486b")},
-	{"id": "connect", "label": "Connect", "color": Color("55c27a")},
-	{"id": "messages", "label": "Messages", "color": Color("3ba7e0")},
-	{"id": "photos", "label": "Photos", "color": Color("e0a43b")},
-	{"id": "settings", "label": "Settings", "color": Color("8a8fa3")},
+	{"id": "music", "label": "Music", "color": Color("150f20ff")},
+	{"id": "connect", "label": "Connect", "color": Color("3828f4ff")},
+	{"id": "messages", "label": "Messages", "color": Color("2ed43fff")},
+	{"id": "photos", "label": "Photos", "color": Color("636363ff")},
+	{"id": "settings", "label": "Settings", "color": Color("7795ffff")},
 ]
 
 var _clock: Label
