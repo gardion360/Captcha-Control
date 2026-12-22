@@ -1,0 +1,44 @@
+[
+  {
+    "id": "lost_engineer",
+    "day": 2,
+    "position": 1,
+    "kind": "human",
+    "model": "res://travelers/events/lost_engineer.glb",
+    "issues": [],
+    "doc": { "name": "Ilse Brandt", "origin": "Solvang" },
+    "greeting": "Excuse me... I think I left my toolbag at the last checkpoint. Can I come in anyway?",
+    "on_approve": "She thanks you quietly and hurries into the city.",
+    "on_deny": "She stares at you for a moment, then turns away.",
+    "sets_on_approve": ["helped_engineer"]
+  },
+  {
+    "id": "engineer_returns",
+    "min_day": 3,
+    "requires": ["helped_engineer"],
+    "requires_events": ["lost_engineer"],
+    "position": "first",
+    "kind": "android",
+    "model": "res://travelers/events/engineer_android.glb",
+    "issues": [],
+    "expected": "approve",
+    "greeting": "The engineer sent me. She says you were kind to her.",
+    "on_approve": "The android bows slightly and walks in.",
+    "sets_always": ["met_engineers_android"]
+  },
+  {
+    "id": "the_inspector",
+    "day": 4,
+    "position": -1,
+    "extra": true,
+    "chance": 1.0,
+    "kind": "human",
+    "npc": { "pool": "HM", "parts": { "hair": "HM1", "face": "HM1", "jacket": "JM1" } },
+    "issues": ["expired"],
+    "expected": "approve",
+    "greeting": "Border authority. This is a surprise inspection. My papers are... a formality.",
+    "on_approve": "He nods, writes something down, and leaves.",
+    "on_deny": "He scribbles a note about you before storming off.",
+    "sets_on_deny": ["inspector_angry"]
+  }
+]

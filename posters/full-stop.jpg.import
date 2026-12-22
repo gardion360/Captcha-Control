@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jdp7bmu1go0a"
-path="res://.godot/imported/zerotwo_crosshair.jpg-ff9671c49920b9ba90d02d122e08b050.ctex"
+uid="uid://byll34ncb7ofh"
+path="res://.godot/imported/full-stop.jpg-6af8f986ca0b2b74e4ff8cd1ed97e20b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://posters/zerotwo_crosshair.jpg"
-dest_files=["res://.godot/imported/zerotwo_crosshair.jpg-ff9671c49920b9ba90d02d122e08b050.ctex"]
+source_file="res://posters/full-stop.jpg"
+dest_files=["res://.godot/imported/full-stop.jpg-6af8f986ca0b2b74e4ff8cd1ed97e20b.ctex"]
 
 [params]
 
