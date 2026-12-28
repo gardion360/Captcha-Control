@@ -67,6 +67,11 @@ func get_cover(index: int) -> Texture2D:
 	var tex := _extract_mp3_cover(path)
 
 	if tex == null:
+		var cover_path := "res://music/covers/" + path.get_file().get_basename() + ".png"
+		if ResourceLoader.exists(cover_path):
+			tex = load(cover_path) as Texture2D
+
+	if tex == null:
 		push_warning("Music: no embedded cover found for " + songs[index]["title"])
 		return null
 

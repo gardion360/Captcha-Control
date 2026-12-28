@@ -20,6 +20,114 @@
       "path": "res://music/[Musaki] Macross Delta - When the Rune Sparkles in September ｜ Emdyion ⧸ Earth, Wind and Fire [AMV].mp3",
       "volume_db": 0.0,
       "bus": "Master"
+    },
+    {
+      "id": "radio_lofi_chill",
+      "title": "Late Night Lo-Fi (Lo-Fi Hip Hop)",
+      "path": "res://music/radio_lofi_chill.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_lofi_chill.png",
+      "lyrics": "Rain on the windowpane, coffee getting cold\nStatic in the headphones, stories left untold"
+    },
+    {
+      "id": "radio_synthwave_night",
+      "title": "Neon Drive (Synthwave)",
+      "path": "res://music/radio_synthwave_night.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_synthwave_night.png",
+      "lyrics": "Neon on the highway, midnight in the rear\nChasing down the horizon, nothing left to fear"
+    },
+    {
+      "id": "radio_chiptune_arcade",
+      "title": "Pixel Overdrive (8-Bit Chiptune)",
+      "path": "res://music/radio_chiptune_arcade.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_chiptune_arcade.png",
+      "lyrics": "Insert coin to start, pixel hearts collide\nLevel up the skyline, riding through the night"
+    },
+    {
+      "id": "radio_ambient_space",
+      "title": "Orbital Drift (Space Ambient)",
+      "path": "res://music/radio_ambient_space.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_ambient_space.png",
+      "lyrics": "Drifting past the rings, silence in the void\nSignals from the starlight, orbits unalloyed"
+    },
+    {
+      "id": "radio_jazz_lounge",
+      "title": "Midnight Velvet (Smooth Jazz)",
+      "path": "res://music/radio_jazz_lounge.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_jazz_lounge.png",
+      "lyrics": "Velvet in the corner, smoke upon the glass\nSlowly spins the record, letting hours pass"
+    },
+    {
+      "id": "radio_techno_industrial",
+      "title": "Steel Pulse (Industrial Techno)",
+      "path": "res://music/radio_techno_industrial.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_techno_industrial.png",
+      "lyrics": "Steel upon the anvil, rhythm in the wire\nPulse inside the bunker, climbing ever higher"
+    },
+    {
+      "id": "radio_dnb_liquid",
+      "title": "Velocity Rain (Liquid DnB)",
+      "path": "res://music/radio_dnb_liquid.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_dnb_liquid.png",
+      "lyrics": "Liquid silver falling, racing through the rain\nEchoes on the frequency, washing out the pain"
+    },
+    {
+      "id": "radio_house_deep",
+      "title": "Afterhours Groove (Deep House)",
+      "path": "res://music/radio_house_deep.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_house_deep.png",
+      "lyrics": "Afterhours glowing, bassline in the floor\nLost inside the moment, wanting nothing more"
+    },
+    {
+      "id": "radio_rock_indie",
+      "title": "Static Youth (Indie Rock)",
+      "path": "res://music/radio_rock_indie.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_rock_indie.png",
+      "lyrics": "Static in the amplifier, streetlights turning gold\nRunning down the alleyways, never growing old"
+    },
+    {
+      "id": "radio_classical_piano",
+      "title": "Glass Nocturne (Neoclassical)",
+      "path": "res://music/radio_classical_piano.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_classical_piano.png",
+      "lyrics": "[Instrumental - Glass Nocturne in C Minor]"
+    },
+    {
+      "id": "radio_bossanova_cafe",
+      "title": "Cafe Copacabana (Bossa Nova)",
+      "path": "res://music/radio_bossanova_cafe.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_bossanova_cafe.png",
+      "lyrics": "Warm breeze by the harbor, nylon strings at noon\nShadow of the palm trees, humming out a tune"
+    },
+    {
+      "id": "radio_cyberpunk_dark",
+      "title": "Blackwall Signal (Dark Cyberpunk)",
+      "path": "res://music/radio_cyberpunk_dark.mp3",
+      "volume_db": 0.0,
+      "bus": "Master",
+      "cover": "res://music/covers/radio_cyberpunk_dark.png",
+      "lyrics": "Blackwall on the scanner, ghosts inside the feed\nKeep your eyes wide open, watch the shadows bleed"
     }
   ],
   "sfx": [
