@@ -1,12 +1,13 @@
+
 # Music player page for the phone. Built entirely in code; used by phone_ui.gd.
-# Optional button icons: res://icons/music/{play,pause,prev,next,shuffle,loop}.png
+# Button icons: res://icons/music/{play,pause,prev,next,shuffle,loop_off,loop_all,loop_one}.png
 class_name MusicApp
 extends VBoxContainer
-
+ 
 @export var cover_size := 220
-
+ 
 const ICON_DIR := "res://icons/music/"
-
+ 
 var _cover_art: TextureRect
 var _title: Label
 var _counter: Label
@@ -20,22 +21,24 @@ var _next: Button
 var _loop: Button
 var _list: ItemList
 var _dragging := false
-
+ 
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	_build()
+ 
 	Music.track_changed.connect(_on_track_changed)
 	Music.state_changed.connect(_refresh_buttons)
 	Music.library_changed.connect(_on_library_changed)
+ 
 	_on_library_changed()
 	_refresh_buttons()
-
+ 
 func _build() -> void:
 	var header := Label.new()
 	header.text = "Music"
 	header.add_theme_font_size_override("font_size", 26)
 	add_child(header)
-
+ 
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(cover_size, cover_size)
 	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -45,25 +48,23 @@ func _build() -> void:
 	frame_style.set_corner_radius_all(18)
 	frame.add_theme_stylebox_override("panel", frame_style)
 	add_child(frame)
-
+ 
 	_cover_art = TextureRect.new()
 	_cover_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_cover_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	frame.add_child(_cover_art) 
-	if Music.current >= 0:
-		_cover_art.texture = Music.get_cover(Music.current)
-
+	frame.add_child(_cover_art)
+ 
 	_title = Label.new()
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_title.add_theme_font_size_override("font_size", 22)
 	add_child(_title)
-
+ 
 	_counter = Label.new()
 	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_counter.modulate = Color(1, 1, 1, 0.6)
 	add_child(_counter)
-
+ 
 	_progress = HSlider.new()
 	_progress.step = 0.1
 	_progress.max_value = 1.0
@@ -72,7 +73,7 @@ func _build() -> void:
 	_progress.drag_ended.connect(_on_drag_ended)
 	_progress.value_changed.connect(_on_slider_changed)
 	add_child(_progress)
-
+ 
 	var times := HBoxContainer.new()
 	add_child(times)
 	_time_now = Label.new()
@@ -81,7 +82,7 @@ func _build() -> void:
 	_time_total = Label.new()
 	_time_total.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	times.add_child(_time_total)
-
+ 
 	var controls := HBoxContainer.new()
 	controls.alignment = BoxContainer.ALIGNMENT_CENTER
 	controls.add_theme_constant_override("separation", 12)
@@ -90,7 +91,7 @@ func _build() -> void:
 	_prev = _make_button("prev", "|<", 56)
 	_play = _make_button("play", ">", 72)
 	_next = _make_button("next", ">|", 56)
-	_loop = _make_button("loop", "Loop", 56)
+	_loop = _make_button("loop_off", "Loop", 56)   # icon and text are updated in _refresh_buttons()
 	for b: Button in [_shuffle, _prev, _play, _next, _loop]:
 		controls.add_child(b)
 	_shuffle.pressed.connect(Music.toggle_shuffle)
@@ -98,29 +99,28 @@ func _build() -> void:
 	_play.pressed.connect(Music.toggle_play)
 	_next.pressed.connect(Music.next)
 	_loop.pressed.connect(Music.cycle_loop)
-
+ 
 	_list = ItemList.new()
 	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_list.custom_minimum_size = Vector2(0, 60)
 	_list.item_selected.connect(_on_list_selected)
 	add_child(_list)
-
+ 
 func _make_button(icon_name: String, fallback_text: String, side: int) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(side, side)
 	var path := ICON_DIR + icon_name + ".png"
-	var has_icon := ResourceLoader.exists(path)
-	if has_icon:
+	if ResourceLoader.exists(path):
 		b.icon = load(path)
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	else:
 		b.text = fallback_text
-	b.set_meta("has_icon", has_icon)
 	return b
-
-# ---------------------------------------------------------------- updating
-
+ 
+# ----------------------------------------------------------------
+# Updating
+ 
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree():
 		return
@@ -131,16 +131,14 @@ func _process(_delta: float) -> void:
 		_progress.set_value_no_signal(t)
 	_time_now.text = _fmt(t)
 	_time_total.text = _fmt(length)
-
+ 
 func _on_library_changed() -> void:
 	_list.clear()
 	for song in Music.songs:
 		_list.add_item(song["title"])
 	_on_track_changed(Music.current)
-
+ 
 func _on_track_changed(index: int) -> void:
-	if is_instance_valid(_cover_art):
-		_cover_art.texture = Music.get_cover(index)
 	if Music.songs.is_empty():
 		_title.text = "No songs yet"
 		_counter.text = "Put .mp3 or .ogg files in the music folder"
@@ -157,17 +155,31 @@ func _on_track_changed(index: int) -> void:
 	_cover_art.texture = Music.get_cover(index)
 	_list.select(index)
 	_list.ensure_current_is_visible()
-
+ 
 func _refresh_buttons() -> void:
 	_set_play_visual(Music.is_playing())
 	_shuffle.modulate = Color.WHITE if Music.shuffle else Color(1, 1, 1, 0.45)
-	_loop.modulate = Color.WHITE if Music.loop_mode != Music.Loop.OFF else Color(1, 1, 1, 0.45)
-	if not _loop.get_meta("has_icon", false):
+ 
+	# loop button: its own icon for each mode, or text if the icon files are missing
+	var loop_icon := ""
+	match Music.loop_mode:
+		Music.Loop.OFF: loop_icon = "loop_off"
+		Music.Loop.ALL: loop_icon = "loop_all"
+		Music.Loop.ONE: loop_icon = "loop_one"
+	var path := ICON_DIR + loop_icon + ".png"
+	if ResourceLoader.exists(path):
+		_loop.icon = load(path)
+		_loop.expand_icon = true
+		_loop.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_loop.text = ""
+	else:
+		_loop.icon = null
 		match Music.loop_mode:
 			Music.Loop.OFF: _loop.text = "Loop"
 			Music.Loop.ALL: _loop.text = "Loop ALL"
 			Music.Loop.ONE: _loop.text = "Loop 1"
-
+	_loop.modulate = Color.WHITE if Music.loop_mode != Music.Loop.OFF else Color(1, 1, 1, 0.45)
+ 
 func _set_play_visual(playing: bool) -> void:
 	var icon_name := "pause" if playing else "play"
 	var path := ICON_DIR + icon_name + ".png"
@@ -178,24 +190,25 @@ func _set_play_visual(playing: bool) -> void:
 	else:
 		_play.icon = null
 		_play.text = "||" if playing else ">"
-
-# ---------------------------------------------------------------- input
-
+ 
+# ----------------------------------------------------------------
+# Input
+ 
 func _on_list_selected(index: int) -> void:
 	Music.play_index(index)
-
+ 
 func _on_drag_started() -> void:
 	_dragging = true
-
+ 
 func _on_drag_ended(value_changed: bool) -> void:
 	_dragging = false
 	if value_changed:
 		Music.seek(_progress.value)
-
+ 
 func _on_slider_changed(value: float) -> void:
 	if _dragging:
 		_time_now.text = _fmt(value)
-
+ 
 func _fmt(seconds: float) -> String:
 	var total := maxi(int(seconds), 0)
 	return "%d:%02d" % [floori(total / 60.0), total % 60]

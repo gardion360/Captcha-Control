@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cqow47bch5ocs"]
 
+[ext_resource type="Shader" uid="uid://bkx36yencb675" path="res://main.gdshader" id="1_82xsv"]
 [ext_resource type="PackedScene" uid="uid://b65qmq1hydnfu" path="res://models/Room.glb" id="2_7mycd"]
+[ext_resource type="Texture2D" uid="uid://dbvf3o05tva5u" path="res://blue_nebulae_1.png" id="2_getpj"]
 [ext_resource type="Script" uid="uid://dwuodcdi51m62" path="res://Scripts/poster.gd" id="3_272bh"]
 [ext_resource type="Script" uid="uid://xhet1umhyrkl" path="res://Scripts/player_camera.gd" id="4_5vw27"]
 [ext_resource type="Script" uid="uid://bba60hlfjehxw" path="res://Scripts/computer.gd" id="5_7mycd"]
@@ -13,36 +15,37 @@
 [ext_resource type="Theme" uid="uid://dqgkjmh1otyxw" path="res://body_theme.tres" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://qum8gpigvhyo" path="res://Scripts/Phone ui.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://br8gsf35aaod6" path="res://PHONE.glb" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://byll34ncb7ofh" path="res://posters/full-stop.jpg" id="13_cegan"]
 [ext_resource type="Script" uid="uid://eikufj2rt8wv" path="res://Scripts/Phone.gd" id="13_ycdy4"]
 [ext_resource type="Script" uid="uid://c0hxr1w0ut1qq" path="res://Scripts/cctv_system.gd" id="14_cctv"]
+[ext_resource type="Texture2D" uid="uid://cwrti5xym6hb" path="res://city png.png" id="14_cegan"]
 [ext_resource type="Script" uid="uid://b401rwdj7tid7" path="res://Scripts/light_switch.gd" id="15_light_switch"]
 [ext_resource type="Texture2D" uid="uid://e21eu6c8elcr" path="res://posters/tung_sahur.jpg" id="16_tung_sahur"]
-[ext_resource type="Texture2D" uid="uid://jdp7bmu1go0a" path="res://posters/zerotwo_crosshair.jpg" id="17_zerotwo_crosshair"]
-[ext_resource type="PackedScene" uid="uid://ba2bqr1572rdc" path="res://road.glb" id="19_82xsv"]
-[ext_resource type="PackedScene" uid="uid://cwdvgdwgifr56" path="res://city.glb" id="20_getpj"]
+[ext_resource type="PackedScene" uid="uid://ba2bqr1572rdc" path="res://road.glb" id="17_ryguw"]
+[ext_resource type="PackedScene" uid="uid://dko7qxa0snytp" path="res://scifi_lamp.glb" id="18_d13ii"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hrfpl"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_82xsv"]
+load_path = "res://.godot/imported/plain_starfield_1.png-95f25eb67e69d09866395173a6881f9c.s3tc.ctex"
 
-[sub_resource type="Sky" id="Sky_drsw1"]
-sky_material = SubResource("ProceduralSkyMaterial_hrfpl")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_getpj"]
+shader = ExtResource("1_82xsv")
+shader_parameter/base_sky = SubResource("CompressedTexture2D_82xsv")
+shader_parameter/nebula_layer = ExtResource("2_getpj")
+shader_parameter/nebula_strength = 0.85
+shader_parameter/yaw_offset = 1.9254101222742999
 
-[sub_resource type="Environment" id="Environment_3owqy"]
+[sub_resource type="Sky" id="Sky_getpj"]
+sky_material = SubResource("ShaderMaterial_getpj")
+
+[sub_resource type="Environment" id="Environment_getpj"]
 background_mode = 2
-sky = SubResource("Sky_drsw1")
-reflected_light_source = 1
+sky = SubResource("Sky_getpj")
+sky_rotation = Vector3(0, 1.0471976, 0)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c57u"]
 transparency = 1
-albedo_color = Color(1, 1, 1, 0.25490198)
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vivmo"]
-
-[sub_resource type="Sky" id="Sky_vivmo"]
-sky_material = SubResource("ProceduralSkyMaterial_vivmo")
-
-[sub_resource type="Environment" id="Environment_vivmo"]
-background_mode = 2
-sky = SubResource("Sky_vivmo")
+albedo_color = Color(1, 1, 1, 0.078431375)
+roughness = 0.1
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_2cqfq"]
 
@@ -196,57 +199,57 @@ size = Vector3(0.06, 0.1, 0.05)
 [node name="Node3D" type="Node3D" unique_id=1533783927]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1689879012]
-environment = SubResource("Environment_3owqy")
+environment = SubResource("Environment_getpj")
 
 [node name="Room2" parent="." unique_id=1532741255 instance=ExtResource("2_7mycd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035429, 0, 0)
 
-[node name="desk" parent="Room2" index="0" unique_id=788084082]
+[node name="desk" parent="Room2" index="0" unique_id=2063870777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1" parent="Room2" index="1" unique_id=383319186]
+[node name="display_1" parent="Room2" index="1" unique_id=641375766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1_001" parent="Room2" index="2" unique_id=2048446490]
+[node name="display_1_001" parent="Room2" index="2" unique_id=1257754184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="display_1_002" parent="Room2" index="3" unique_id=1045165508]
+[node name="display_1_002" parent="Room2" index="3" unique_id=1314876413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057867624, -0.9868212)
 
-[node name="display_1_003" parent="Room2" index="4" unique_id=1473326780]
+[node name="display_1_003" parent="Room2" index="4" unique_id=841811116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9868212)
 
-[node name="Monitor1" parent="Room2" index="5" unique_id=1901555668]
+[node name="Monitor1" parent="Room2" index="5" unique_id=678829440]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="Monitor2" parent="Room2" index="6" unique_id=828693330]
+[node name="Monitor2" parent="Room2" index="6" unique_id=724244552]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="poster_1" parent="Room2" index="7" unique_id=1438604494]
+[node name="poster_1" parent="Room2" index="7" unique_id=566003646]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0.45733237, 0.0091302395, -0.9358739)
 script = ExtResource("3_272bh")
 
-[node name="Room" parent="Room2" index="8" unique_id=1417192254]
+[node name="Room" parent="Room2" index="8" unique_id=1749445152]
 transform = Transform3D(2.2711265, 0, 0, 0, 2.2711265, 0, 0, 0, 2.2711265, 0, 0, -0.9868212)
 
-[node name="upper_monitor" parent="Room2" index="9" unique_id=1189598976]
+[node name="upper_monitor" parent="Room2" index="9" unique_id=92101033]
 transform = Transform3D(1, 0, 0, 0, 0.99985063, 0.017284386, 0, -0.017284386, 0.99985063, 0, 0.0091302395, -0.9358739)
 
-[node name="vertical_monitor" parent="Room2" index="10" unique_id=199698173]
+[node name="vertical_monitor" parent="Room2" index="10" unique_id=1274688843]
 transform = Transform3D(0.5669512, -0.29408082, 0.76946914, 0.8161075, 0.07356763, -0.5731982, 0.11195856, 0.952945, 0.28171086, -0.7136247, 0.75621796, -0.3903315)
 
-[node name="Window" parent="Room2" index="11" unique_id=1974294885]
+[node name="Window" parent="Room2" index="11" unique_id=1497513104]
 transform = Transform3D(0.50465626, 0, 0, 0, 0.50465626, 0, 0, 0, 0.50465626, -0.07077193, 0.9199712, -0.9868212)
 surface_material_override/0 = SubResource("StandardMaterial3D_4c57u")
 
 [node name="player" type="Node3D" parent="." unique_id=1992475152]
 
 [node name="Camera3D" type="Camera3D" parent="player" unique_id=392918305]
-transform = Transform3D(0.0008025924, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0008025924, 0.82283306, 0.83140683, -0.17657804)
-environment = SubResource("Environment_vivmo")
+transform = Transform3D(0.0008025924, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, 0.0008025924, 1.2112241, 0.72442627, -0.17657804)
 attributes = SubResource("CameraAttributesPractical_2cqfq")
 compositor = SubResource("Compositor_yaehf")
 script = ExtResource("4_5vw27")
+max_yaw = 1.4
 
 [node name="Computer" type="Node3D" parent="." unique_id=2022661674]
 
@@ -384,9 +387,30 @@ offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("17_zerotwo_crosshair")
+texture = ExtResource("13_cegan")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Sprite3D" type="Sprite3D" parent="ui/Crosshair" unique_id=1851289829]
+transform = Transform3D(-0.04068377, 0, 0.99917215, 0, 1, 0, -0.99917215, 0, -0.04068377, -34.74597, -0.08715272, -0.22207594)
+modulate = Color(0.23137255, 0.27450982, 0.34901962, 1)
+pixel_size = 0.019
+alpha_cut = 3
+alpha_scissor_threshold = 1.0
+texture = ExtResource("14_cegan")
+
+[node name="road" parent="ui/Crosshair" unique_id=746693360 instance=ExtResource("17_ryguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.249289, -2.4321823, 36.345985)
+
+[node name="lamp" parent="ui/Crosshair" unique_id=433511001 instance=ExtResource("18_d13ii")]
+transform = Transform3D(0.1637965, 0, -1.9932814, 0, 2, 0, 1.9932814, 0, 0.1637965, -15.40714, -5.3500905, 0.12044811)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="ui/Crosshair/lamp" unique_id=1529296364]
+transform = Transform3D(0.50000006, -3.7252903e-09, -3.330669e-16, 0, -2.1855689e-08, 0.5, -3.7252903e-09, -0.50000006, -2.185569e-08, 0.056100786, 4, -2.2148685)
+light_color = Color(0.9355845, 0.84156364, 0.24038169, 1)
+light_energy = 20.0
+spot_range = 20.0
+spot_angle = 50.0
 
 [node name="PhoneUI" type="Control" parent="ui" unique_id=25234498]
 layout_mode = 3
@@ -398,10 +422,10 @@ script = ExtResource("11_dg77c")
 [node name="PHONE" parent="." unique_id=528930050 instance=ExtResource("11_efxa6")]
 transform = Transform3D(0.034202017, 0, 0.09396926, 0, 0.1, 0, -0.09396926, 0, 0.034202017, -0.79405713, -0.99342823, -0.5655706)
 
-[node name="Cube" parent="PHONE" index="0" unique_id=65403968]
+[node name="Cube" parent="PHONE" index="0" unique_id=334199935]
 transform = Transform3D(1.3639809, 0, 5.9604645e-08, 0, 0.14965901, 0, 0, 0, 2.860571, 12.077503, 5.1525817, -1.9231873)
 
-[node name="Plane" parent="PHONE" index="1" unique_id=1489864741]
+[node name="Plane" parent="PHONE" index="1" unique_id=1730147188]
 transform = Transform3D(1.2650973, 0, -5.9604645e-08, 0, 0.0019015438, 0, -2.9802322e-08, 0, 2.7772427, 12.077503, 5.345539, -1.9231873)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="PHONE/Plane" index="0" unique_id=802445522 node_paths=PackedStringArray("phone_ui", "player_camera", "screen_mesh")]
@@ -423,7 +447,7 @@ shadow_enabled = true
 omni_range = 15.0
 
 [node name="LightSwitch" type="Node3D" parent="." unique_id=1330135451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.4, 0)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.7080748, 0.9350561, 2.7859297)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LightSwitch" unique_id=1382027569 node_paths=PackedStringArray("lights", "switch_mesh")]
 script = ExtResource("15_light_switch")
@@ -441,13 +465,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
 mesh = SubResource("BoxMesh_switch_toggle")
 
 [node name="CCTVCameraMarker" type="Marker3D" parent="." unique_id=1527491616]
-transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.5, 6)
-
-[node name="road" parent="." unique_id=2047199495 instance=ExtResource("19_82xsv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.912406, -2.1535301, 61.980995)
-
-[node name="city" parent="." unique_id=714667940 instance=ExtResource("20_getpj")]
-transform = Transform3D(-2.3643439e-07, 0, 1, 0, 1, 0, -1, 0, -2.3643439e-07, -314.5198, -3, 39.06012)
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, -1.2090997, 2.5, 3.8318157)
 
 [editable path="Room2"]
 [editable path="PHONE"]

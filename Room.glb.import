@@ -4,12 +4,11 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c8ff2xyigy06g"
-path="res://.godot/imported/Room.glb-d36ea03c0af26fe396b551975ec5ef79.scn"
+valid=false
 
 [deps]
 
 source_file="res://Room.glb"
-dest_files=["res://.godot/imported/Room.glb-d36ea03c0af26fe396b551975ec5ef79.scn"]
 
 [params]
 
